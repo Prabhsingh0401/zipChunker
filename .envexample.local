@@ -1,0 +1,19 @@
+# -------- Backend Server --------
+PORT=5000
+NODE_ENV=development
+
+# -------- MongoDB Connection --------
+MONGO_URL=mongodb://mongodb:27017
+DB_NAME=zipChunker
+
+# -------- Upload Configuration --------
+UPLOADS_DIR=./uploads
+CHUNK_SIZE=5242880         
+
+# -------- Cleanup Service --------
+CLEANUP_THRESHOLD_HOURS=24
+CLEANUP_INTERVAL_MS=1800000 # 30 minutes
+
+# -------- CORS Configuration --------
+FRONTEND_URL=http://localhost:5173
+

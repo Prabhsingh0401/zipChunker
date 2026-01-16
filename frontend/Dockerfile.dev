@@ -1,0 +1,20 @@
+# Development Dockerfile for Frontend (Vite + React)
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy source code
+COPY . .
+
+# Expose port for Vite dev server
+EXPOSE 5173
+
+# Development server with hot reload
+# HMM (Hot Module Reload) enabled for real-time updates
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
