@@ -323,3 +323,20 @@ const handleResumeUpload = async (resumeUploadId) => {
 | File corruption | Verify SHA-256: `GET /upload/status?uploadId=xxx` → compare `finalHash` |
 | Port conflicts | Stop services: `docker-compose down`, then restart |
 | MongoDB timeout | MongoDB needs ~10 seconds to start, check `docker-compose logs mongodb` |
+
+## Future Enhancements
+
+### 1. Multi-Part Upload to Cloud Storage (S3/Azure Blob)
+**Current**: Files stored on local disk, limiting scalability
+**Enhancement**: Direct streaming to AWS S3/Azure using native multi-part upload APIs
+- **Benefits**: Unlimited storage capacity, built-in redundancy, CDN integration
+
+### 2. WebSocket-Based Real-Time Progress
+**Current**: Frontend polls `/upload/status` endpoint for progress updates
+**Enhancement**: Bidirectional WebSocket connection for instant chunk acknowledgments
+- **Benefits**: Eliminates polling overhead, sub-second progress updates, server-push error notifications
+
+### 3. Client-Side Chunk-Level Hash Verification
+**Current**: Only full-file SHA-256 hash calculated after finalization
+**Enhancement**: Calculate and verify hash for each chunk before/after upload
+- **Benefits**: Detect corruption mid-upload, retry only corrupted chunks, cryptographic proof of chunk integrity
